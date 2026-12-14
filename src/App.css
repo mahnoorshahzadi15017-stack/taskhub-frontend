@@ -1,0 +1,8 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #f3f5f9; color: #172554; }
+.container { max-width: 750px; margin: 60px auto; padding: 30px; background: white; border-radius: 12px; }
+h1 { color: #1e3a8a; }
+form { display: grid; gap: 12px; margin: 25px 0; }
+input { padding: 13px; border: 1px solid #cbd5e1; border-radius: 6px; }
+button { padding: 10px 16px; border: 0; border-radius: 6px; background: #1e40af; color: white; cursor: pointer; margin: 5px; }
+article { padding: 15px; margin: 12px 0; border: 1px solid #e2e8f0; border-radius: 8px; }
