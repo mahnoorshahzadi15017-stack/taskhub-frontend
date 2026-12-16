@@ -66,3 +66,18 @@ footer{text-align:center;color:#9aa1af;font-size:11px;padding:28px 0 5px}
 footer span{color:#d0ad66;padding:0 5px}
 @media(max-width:900px){.sidebar{width:190px}.main-content{width:calc(100% - 190px);padding:0 24px}.content-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.sidebar{display:none}.main-content{width:100%;padding:0 16px}.topbar{height:60px}.welcome{padding:24px 20px;margin-top:22px}.welcome h1{font-size:21px}.welcome-mark{width:53px;height:53px;font-size:29px;margin:0}.stats-grid{gap:9px}.stat-card{padding:13px}.stat-card h2{font-size:21px}.stat-card p{font-size:10px}.panel{padding:18px}.content-grid{gap:14px}}
+
+.edit-button {
+  background: #eee9ff;
+  color: #6846c7;
+  border: 1px solid #d9ceff;
+  padding: 9px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-right: 8px;
+}
+
+.edit-button:hover {
+  background: #ded4ff;
+}

@@ -9,6 +9,9 @@ function App() {
   const [description, setDescription] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [editingTask, setEditingTask] = useState(null);
+  const [editTitle, setEditTitle] = useState('');
+  const [editDescription, setEditDescription] = useState('');
 
   const loadTasks = async () => {
     try {
@@ -57,6 +60,40 @@ function App() {
       await loadTasks();
     } catch {
       setError('Could not update this task.');
+    }
+  };
+
+  const startEdit = (task) => {
+    setEditingTask(task);
+    setEditTitle(task.title);
+    setEditDescription(task.description || '');
+    setError('');
+  };
+
+  const cancelEdit = () => {
+    setEditingTask(null);
+    setEditTitle('');
+    setEditDescription('');
+  };
+
+  const saveEdit = async (e) => {
+    e.preventDefault();
+    if (!editTitle.trim()) return;
+
+    try {
+      const res = await fetch(`${API}/api/tasks/${editingTask.id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: editTitle.trim(),
+          description: editDescription.trim()
+        })
+      });
+      if (!res.ok) throw new Error();
+      cancelEdit();
+      await loadTasks();
+    } catch {
+      setError('Could not save task changes.');
     }
   };
 
@@ -137,6 +174,7 @@ function App() {
                           {task.completed ? 'Completed' : 'In progress'}
                         </span>
                       </div>
+                      <button className="edit-button" onClick={() => startEdit(task)}>Edit</button>
                       <button className="delete-button" onClick={() => deleteTask(task.id)} aria-label="Delete task">Delete</button>
                     </article>
                   ))}
@@ -144,6 +182,21 @@ function App() {
               )}
           </div>
 
+          {editingTask ? (
+            <div className="panel add-panel">
+              <p className="eyebrow">UPDATE YOUR WORK</p>
+              <h2>Edit task</h2>
+              <p className="form-intro">Change your task details below.</p>
+              <form onSubmit={saveEdit}>
+                <label>Task title</label>
+                <input value={editTitle} onChange={e => setEditTitle(e.target.value)} required />
+                <label>Description <span>(optional)</span></label>
+                <textarea value={editDescription} onChange={e => setEditDescription(e.target.value)} rows="4" />
+                <button className="submit-button" type="submit">Save changes</button>
+                <button className="delete-button" type="button" onClick={cancelEdit}>Cancel</button>
+              </form>
+            </div>
+          ) : (
           <div className="panel add-panel">
             <p className="eyebrow">GET STARTED</p>
             <h2>Create a task</h2>
@@ -156,6 +209,7 @@ function App() {
               <button className="submit-button" type="submit">+ Add task</button>
             </form>
           </div>
+          )}
         </section>
         <footer>TaskHub <span>•</span> Keep moving forward.</footer>
       </main>
